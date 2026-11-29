@@ -364,22 +364,62 @@ mod tests {
     fn test_rollback_to_generation_aaa() {
         // Arrange
         let mut m = RollbackManager::new(8);
-        m.record("gen-1", vec![Step { action: Action::Install, target: "base".into() }]).unwrap();
-        m.record("gen-2", vec![Step { action: Action::Install, target: "pkg-a".into() }]).unwrap();
-        m.record("gen-3", vec![Step { action: Action::Remove, target: "pkg-b".into() }]).unwrap();
+        m.record(
+            "gen-1",
+            vec![Step {
+                action: Action::Install,
+                target: "base".into(),
+            }],
+        )
+        .unwrap();
+        m.record(
+            "gen-2",
+            vec![Step {
+                action: Action::Install,
+                target: "pkg-a".into(),
+            }],
+        )
+        .unwrap();
+        m.record(
+            "gen-3",
+            vec![Step {
+                action: Action::Remove,
+                target: "pkg-b".into(),
+            }],
+        )
+        .unwrap();
         // Act
         let plan = m.rollback_to_generation("gen-1").unwrap();
         // Assert
         assert_eq!(plan.len(), 2);
-        assert_eq!(plan[0], InverseStep { action: Action::Install, target: "pkg-b".into() });
-        assert_eq!(plan[1], InverseStep { action: Action::Remove, target: "pkg-a".into() });
+        assert_eq!(
+            plan[0],
+            InverseStep {
+                action: Action::Install,
+                target: "pkg-b".into()
+            }
+        );
+        assert_eq!(
+            plan[1],
+            InverseStep {
+                action: Action::Remove,
+                target: "pkg-a".into()
+            }
+        );
     }
 
     #[test]
     fn test_rollback_to_generation_nothing_pending_aaa() {
         // Arrange
         let mut m = RollbackManager::new(8);
-        m.record("gen-1", vec![Step { action: Action::Install, target: "base".into() }]).unwrap();
+        m.record(
+            "gen-1",
+            vec![Step {
+                action: Action::Install,
+                target: "base".into(),
+            }],
+        )
+        .unwrap();
         // Act
         let res = m.rollback_to_generation("gen-1");
         // Assert
@@ -390,10 +430,31 @@ mod tests {
     fn test_capacity_evicts_oldest_generation_aaa() {
         // Arrange: cap=2, record 3 gens
         let mut m = RollbackManager::new(2);
-        m.record("g1", vec![Step { action: Action::Install, target: "pkg-a".into() }]).unwrap();
-        m.record("g2", vec![Step { action: Action::Install, target: "pkg-b".into() }]).unwrap();
+        m.record(
+            "g1",
+            vec![Step {
+                action: Action::Install,
+                target: "pkg-a".into(),
+            }],
+        )
+        .unwrap();
+        m.record(
+            "g2",
+            vec![Step {
+                action: Action::Install,
+                target: "pkg-b".into(),
+            }],
+        )
+        .unwrap();
         // Act: g1 should be evicted on g3 record
-        m.record("g3", vec![Step { action: Action::Install, target: "pkg-c".into() }]).unwrap();
+        m.record(
+            "g3",
+            vec![Step {
+                action: Action::Install,
+                target: "pkg-c".into(),
+            }],
+        )
+        .unwrap();
         // Assert: g1 is gone, g2 and g3 are present
         assert!(matches!(
             m.rollback_to_generation("g1"),
@@ -409,10 +470,16 @@ mod tests {
         // Arrange: a Modify step should invert to itself (restore backup)
         let mut m = RollbackManager::new(8);
         m.record("g1", vec![]).unwrap();
-        m.record("g2", vec![Step {
-            action: Action::Modify { backup: "/sigma/backups/etc-hosts".into() },
-            target: "/etc/hosts".into(),
-        }]).unwrap();
+        m.record(
+            "g2",
+            vec![Step {
+                action: Action::Modify {
+                    backup: "/sigma/backups/etc-hosts".into(),
+                },
+                target: "/etc/hosts".into(),
+            }],
+        )
+        .unwrap();
         // Act
         let plan = m.rollback_to_generation("g1").unwrap();
         // Assert
