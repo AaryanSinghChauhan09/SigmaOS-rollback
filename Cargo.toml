@@ -1,13 +1,17 @@
 [package]
-name = "SigmaOS-rollback"
+name = "sigmaos_rollback"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 description = "SigmaOS rollback component"
 
 [lib]
-name = "rollback"
+name = "sigmaos_rollback"
 path = "src/lib.rs"
+
+[[bin]]
+name = "sigmaos-rollback"
+path = "src/main.rs"
 
 [dependencies]
 thiserror = "1"

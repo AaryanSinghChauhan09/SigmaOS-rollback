@@ -1,4 +1,4 @@
-use rollback::Component;
+use sigmaos_rollback::Component;
 
 #[test]
 fn test_component_lifecycle_aaa() {
