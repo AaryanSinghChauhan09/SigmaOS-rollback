@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS rollback component.
 //!
 //! Transactional OS state journal: callers record the changes a
