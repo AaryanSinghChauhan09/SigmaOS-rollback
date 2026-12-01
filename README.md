@@ -24,3 +24,18 @@ Related SigmaOS **Package Management** repositories:
 - [SigmaOS-dkms](../SigmaOS-dkms/README.md) — SigmaOS dynamic kernel module support
 - [SigmaOS-update-system](../SigmaOS-update-system/README.md) — SigmaOS rolling-release update manager
 - [SigmaOS-recovery-system](../SigmaOS-recovery-system/README.md) — SigmaOS snapshot & recovery utility
+
+## Scope & Sibling Components
+
+This crate is the **rollback policy/orchestration layer**: it decides when
+snapshots are taken (pre-update hooks), tracks update transactions, and
+drives restore-on-failure.
+
+Related but distinct components:
+
+- **SigmaOS-snapshot** — snapshot *metadata registry* (record model, not the
+  copy engine).
+- **SigmaOS-timeshift** — the snapshot *engine* that performs the actual
+  file-level/Btrfs copies this crate orchestrates.
+- The ISO's `sigmaos-snapshot rollback` (bash, `usr/local/bin/`) performs the
+  in-place Btrfs restore; this crate is the Rust-native orchestration core.
