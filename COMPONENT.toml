@@ -1,7 +1,7 @@
 [component]
 name = "SigmaOS-rollback"
 tier = 2
-stability = "scaffold"
+stability = "stable"
 language = "rust"
 description = "System rollback: BTRFS snapshot management, pre-update snapshots, restore on failure"
 upstream = []
