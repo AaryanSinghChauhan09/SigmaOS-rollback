@@ -1,6 +1,6 @@
 ---
 name: sigmaos-rollback-maintenance
-description: Maintain SigmaOS-rollback (system): System rollback: BTRFS snapshot management, pre-update snapshots, restore on failure
+description: "Maintain SigmaOS-rollback (system): System rollback: BTRFS snapshot management, pre-update snapshots, restore on failure"
 ---
 
 # SigmaOS-rollback Maintenance & Parity Skill
