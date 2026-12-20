@@ -18,12 +18,12 @@ Wiki documentation is available in the SigmaOS Wiki Staging repository:
 
 Related SigmaOS **Package Management** repositories:
 
-- [SigmaOS-pkg-core](../SigmaOS-pkg-core/README.md) — SigmaOS core package manager
-- [SigmaOS-build-system](../SigmaOS-build-system/README.md) — SigmaOS package build system
-- [SigmaOS-ports](../SigmaOS-ports/README.md) — SigmaOS ports tree
-- [SigmaOS-dkms](../SigmaOS-dkms/README.md) — SigmaOS dynamic kernel module support
-- [SigmaOS-update-system](../SigmaOS-update-system/README.md) — SigmaOS rolling-release update manager
-- [SigmaOS-recovery-system](../SigmaOS-recovery-system/README.md) — SigmaOS snapshot & recovery utility
+- [SigmaOS-pkg-core](https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-core) — SigmaOS core package manager
+- [SigmaOS-build-system](https://github.com/AaryanSinghChauhan09/SigmaOS-build-system) — SigmaOS package build system
+- [SigmaOS-ports](https://github.com/AaryanSinghChauhan09/SigmaOS-ports) — SigmaOS ports tree
+- [SigmaOS-dkms](https://github.com/AaryanSinghChauhan09/SigmaOS-dkms) — SigmaOS dynamic kernel module support
+- [SigmaOS-update-system](https://github.com/AaryanSinghChauhan09/SigmaOS-update-system) — SigmaOS rolling-release update manager
+- [SigmaOS-recovery-system](https://github.com/AaryanSinghChauhan09/SigmaOS-recovery-system) — SigmaOS snapshot & recovery utility
 
 ## Scope & Sibling Components
 
