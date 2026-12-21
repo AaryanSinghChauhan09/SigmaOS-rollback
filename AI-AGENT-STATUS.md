@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-rollback
 - **Description:** System rollback: BTRFS snapshot management, pre-update snapshots, restore on failure
-- **Implementation:** Rust crate — 2 source file(s), ~562 LOC
+- **Implementation:** Rust — 3 source file(s), ~592 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs(wiki): remove stray .bak migration artifacts (2026-12-20)
