@@ -4,7 +4,7 @@ System rollback: BTRFS snapshot management, pre-update snapshots, restore on fai
 
 ## Overview
 
-`SigmaOS-rollback` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-rollback` — System rollback: BTRFS snapshot management, pre-update snapshots, restore on failure. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
