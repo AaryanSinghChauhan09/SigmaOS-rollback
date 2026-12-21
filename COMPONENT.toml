@@ -7,7 +7,7 @@ description = "System rollback: BTRFS snapshot management, pre-update snapshots,
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-rollback"]
 depends_on = []
 
 [maturity]
