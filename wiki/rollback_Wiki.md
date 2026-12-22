@@ -4,7 +4,7 @@ System rollback: BTRFS snapshot management, pre-update snapshots, restore on fai
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-rollback`
 - **Maturity:** Implemented
 - **Language:** rust
 
