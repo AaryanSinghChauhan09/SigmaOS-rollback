@@ -14,6 +14,16 @@ Wiki documentation is available in the SigmaOS Wiki Staging repository:
 
 - [SigmaOS Wiki Staging](https://github.com/AaryanSinghChauhan09/sigmaos-wiki-staging#SigmaOS-rollback) - Full Wiki documentation for all SigmaOS components
 
+## Debian-Track Readiness (Debian/Mint-style stability)
+
+Rollback is the recovery path when a Debian-track `apt` upgrade regresses:
+
+- [ ] Signed `.deb` publish into `trixie-sigmaos` via `SigmaOS-pkgs-deb/scripts/publish-deb.sh`
+      (maintainer GPG key `SIGMAOS_DEB_SIGN_KEY` from CI secrets).
+- [ ] Installed-system verification on clean trixie: `apt install sigmaos-rollback`;
+      `piuparts` + `autopkgtest` smoke green in CI.
+- [ ] Verify rollback restores a working system after a failed `apt` upgrade in CI.
+
 ## See Also
 
 Related SigmaOS **Package Management** repositories:
