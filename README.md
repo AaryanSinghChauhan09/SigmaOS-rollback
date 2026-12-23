@@ -24,6 +24,12 @@ Rollback is the recovery path when a Debian-track `apt` upgrade regresses:
       `piuparts` + `autopkgtest` smoke green in CI.
 - [ ] Verify rollback restores a working system after a failed `apt` upgrade in CI.
 
+## What's next
+
+- Declared next milestone: Hardware and runtime integration
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 Related SigmaOS **Package Management** repositories:
