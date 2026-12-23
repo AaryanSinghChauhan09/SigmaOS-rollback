@@ -4,6 +4,7 @@ tier = 2
 stability = "stable"
 language = "rust"
 description = "System rollback: BTRFS snapshot management, pre-update snapshots, restore on failure"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
