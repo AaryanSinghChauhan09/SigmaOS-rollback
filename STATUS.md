@@ -64,6 +64,22 @@ Architectural and reliability patterns inspired by mature open-source components
 2. Integrate Argon2id key derivation and zeroized key-handling for encrypted storage/backup paths.
 3. Add automated corruption-injection and truncated-write recovery benchmarks in CI.
 
+### 4.3 Debian-Track Readiness (Debian/Mint-style stability)
+
+Rollback is the recovery path when a Debian-track `apt` upgrade regresses:
+
+1. **Signed publish** — `.deb` packages built by `scripts/build-deb.sh` must be ingested into the `trixie-sigmaos` reprepro suite via `SigmaOS-pkgs-deb/scripts/publish-deb.sh`, signed with a maintainer-held GPG signing key (`SIGMAOS_DEB_SIGN_KEY` from CI secrets, never committed).
+2. **Repo hosting** — the suite served over HTTPS and referenced via `SIGMAOS_DEB_REPO_URL` when building the Debian live image.
+3. **Installed-system verification** — `apt install sigmaos-rollback` on a clean trixie system; `piuparts` install/upgrade and `autopkgtest` smoke green in CI.
+4. **Parity upkeep** — verify rollback restores a working system after a failed `apt` upgrade in CI; bump `COMPONENT.toml` `next_milestone` when a gate flips.
+
+### 4.4 Maintenance & R&D (Debian-like stability)
+
+- Track `timeshift`/`apt` rollback patterns upstream and backport safe restore semantics compatible with SigmaOS identity.
+- Maintain a compatibility matrix: every rollback subcommand vs. Debian/btrfs reference behavior, with exit-code fidelity notes.
+- Regression watch: run rollback tests on every Debian point release in CI; record results in `wiki/Regression-matrix.md`.
+- Research: atomic pre/post-update snapshot hooks tied to `apt` transactions (Debian `apt` hooks pattern).
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
